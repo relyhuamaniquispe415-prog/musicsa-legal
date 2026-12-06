@@ -38,19 +38,21 @@
     </div>
   </div>
 
-  <p class="meta">Versión 1.0 · Vigente desde el 4 de diciembre de 2026</p>
+  <p class="meta">Versión 2.0 · Vigente desde el 5 de diciembre de 2026</p>
 
   <div class="box">
-    <strong>Resumen en una frase:</strong> MusicSA es un reproductor de música que funciona en tu
-    teléfono. No tenemos servidores, no creamos cuentas, no mostramos anuncios y no vendemos ni
-    compartimos tus datos. Solo accede a Google Drive si tú se lo pides y únicamente a los archivos
-    que seleccionas.
+    <strong>Resumen:</strong> MusicSA es un reproductor de música que funciona en tu teléfono.
+    No tenemos servidores propios, no creamos cuentas, no mostramos anuncios, no usamos
+    rastreadores y no vendemos ni compartimos tus datos. Solo accede a Google Drive si tú lo
+    autorizas y únicamente a los archivos que seleccionas. Las compras se gestionan con Google
+    Play y no recibimos los datos de tu medio de pago.
   </div>
 
   <h2>1. Responsable del tratamiento</h2>
   <p>
-    El responsable de esta aplicación es <strong>MusicSA</strong> (desarrollador independiente).
-    Para cualquier consulta sobre privacidad puedes escribir a
+    El responsable de la aplicación es <strong>MusicSA</strong>, nombre comercial de un
+    desarrollador independiente con domicilio en Lima, Perú. Para cualquier consulta sobre
+    privacidad o ejercicio de derechos escribe a
     <a href="mailto:relyhuamaniquispe415@gmail.com">relyhuamaniquispe415@gmail.com</a>.
   </p>
 
@@ -66,38 +68,52 @@
   <h3>3.1. Tu biblioteca de música local</h3>
   <p>
     Con tu permiso, MusicSA lee los metadatos de los archivos de audio del dispositivo (título,
-    artista, álbum, duración y ubicación) para mostrarlos en la biblioteca y reproducirlos. Estos
-    datos se quedan en tu teléfono: <strong>no se envían a ningún servidor</strong>.
+    artista, álbum, duración y ubicación) para mostrarlos en la biblioteca y reproducirlos.
+    MusicSA no copia ni envía esos archivos a ningún servidor: la reproducción local ocurre
+    íntegramente en tu teléfono.
   </p>
 
-  <h3>3.2. Google Drive (opcional)</h3>
+  <h3>3.2. Google Drive (opcional, función de pago)</h3>
   <p>
-    Si decides conectar tu cuenta de Google, MusicSA solicita el permiso
-    <code>https://www.googleapis.com/auth/drive.file</code>. Con ese permiso la app
-    <strong>solo puede acceder a los archivos que tú elijas</strong> en el selector de Google
-    (Google Picker). No puede ver, listar ni modificar el resto de tu Drive.
+    La conexión con Google Drive es opcional y forma parte de MusicSA Pro. Si la activas,
+    solicitamos el permiso <code>https://www.googleapis.com/auth/drive.file</code>. Con ese
+    permiso la app <strong>solo puede acceder a los archivos que tú elijas</strong> en el
+    selector de Google (Google Picker). No puede ver, listar ni modificar el resto de tu Drive.
   </p>
   <ul>
     <li>Se leen los metadatos de los archivos seleccionados (nombre, tipo y tamaño).</li>
-    <li>El archivo de audio se descarga a un almacenamiento privado de la app para poder
-        reproducirlo y guardarlo en caché.</li>
-    <li>El token de acceso de Google se mantiene únicamente en el dispositivo y no se envía a
-        servidores de MusicSA (que no existen).</li>
-    <li>Puedes desconectar la cuenta y revocar el acceso desde la propia app o desde tu cuenta de
-        Google en cualquier momento.</li>
+    <li>El audio se reproduce en streaming desde Google Drive y, si lo pides, se descarga a un
+        almacenamiento privado de la app para escucharlo sin conexión.</li>
+    <li>El token de acceso de Google se guarda cifrado en el dispositivo mediante Android
+        Keystore y no se envía a servidores de MusicSA (que no existen).</li>
+    <li>Puedes desconectar la cuenta desde Ajustes y revocar el acceso desde tu cuenta de Google
+        en cualquier momento.</li>
   </ul>
 
-  <h3>3.3. Compras</h3>
+  <h3>3.3. Compras y prueba gratuita</h3>
   <p>
-    Cuando existan compras dentro de la app, se gestionarán mediante Google Play. MusicSA no recibe
-    ni almacena datos de tu tarjeta ni de tu medio de pago.
+    MusicSA Pro es un desbloqueo de pago único que se adquiere a través de <strong>Google
+    Play</strong>. MusicSA no recibe ni almacena los datos de tu tarjeta o medio de pago; Google
+    Play procesa el cobro, los impuestos y los reembolsos conforme a sus propias políticas. La
+    app guarda en el dispositivo un indicador de compra realizado y la fecha de inicio de la
+    prueba gratuita de 7 días para poder desbloquear las funciones sin conexión.
   </p>
 
-  <h3>3.4. Diagnóstico y analítica</h3>
+  <h3>3.4. Permisos del sistema</h3>
+  <ul>
+    <li><strong>Audio</strong> (lectura de archivos de música): para mostrar y reproducir tu
+        biblioteca.</li>
+    <li><strong>Notificaciones</strong>: para mostrar los controles de reproducción.</li>
+    <li><strong>Red e internet</strong>: para Google Drive y Google Play.</li>
+    <li><strong>Facturación</strong>: para la compra de MusicSA Pro mediante Google Play.</li>
+  </ul>
+  <p>La app no accede a contactos, cámara, micrófono, ubicación ni SMS.</p>
+
+  <h3>3.5. Diagnóstico y analítica</h3>
   <p>
-    La versión actual no envía datos de uso ni de fallos a servidores propios ni de terceros. Si en
-    el futuro se añade un servicio de diagnóstico, se informará en esta política y se pedirá el
-    consentimiento cuando sea necesario.
+    La versión actual no envía datos de uso ni de fallos a servidores propios ni de terceros, y no
+    incluye publicidad ni rastreadores. Si en el futuro se añade un servicio de diagnóstico, se
+    informará en esta política y se pedirá el consentimiento cuando sea necesario.
   </p>
 
   <h2>4. Para qué usamos los datos y con qué base legal</h2>
@@ -105,81 +121,90 @@
     <li><strong>Funcionar como reproductor</strong> (biblioteca, reproducción, playlists):
         ejecución del servicio que solicitas.</li>
     <li><strong>Conectar Google Drive</strong>: tu consentimiento expreso al autorizar el acceso.</li>
-    <li><strong>Mejorar la app</strong>: no se elaboran perfiles ni se usan datos con fines
-        publicitarios.</li>
+    <li><strong>Gestionar la compra</strong>: ejecución del contrato de compra y obligaciones
+        legales de facturación, a través de Google Play.</li>
+    <li><strong>No elaboramos perfiles</strong> ni usamos tus datos con fines publicitarios.</li>
   </ul>
 
   <h2>5. Almacenamiento y conservación</h2>
   <p>
-    Los datos se guardan en tu dispositivo: preferencias, favoritos, playlists, carátulas y la caché
-    de audio de Drive. Se conservan hasta que borras la caché, eliminas los datos de la app o la
-    desinstalas. No hay copia en servidores nuestros.
+    Los datos se guardan en tu dispositivo: preferencias, favoritos, playlists, indicador de
+    compra, fecha de prueba y caché de audio de Drive. Se conservan hasta que borras la caché,
+    eliminas los datos de la app o la desinstalas. No hay copia en servidores nuestros.
   </p>
 
   <h2>6. Con quién se comparten</h2>
   <p>
-    MusicSA no vende, alquila ni cede tus datos. La app utiliza servicios de Google que actúan como
-    proveedores independientes:
+    MusicSA no vende, alquila ni cede tus datos. La app utiliza servicios de Google que actúan
+    como proveedores independientes:
   </p>
   <ul>
-    <li>Google Play Services y Google Drive API (conexión con tu cuenta y acceso a los archivos que
-        elijas).</li>
-    <li>Google Play (distribución y, en el futuro, compras).</li>
+    <li>Google Play Services y Google Drive API (conexión con tu cuenta y acceso a los archivos
+        que elijas).</li>
+    <li>Google Play (distribución y compras integradas).</li>
   </ul>
   <p>
     El tratamiento que Google hace de tus datos se rige por la
-    <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidad de Google</a>.
+    <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidad de
+    Google</a> y por las <a href="https://play.google.com/about/play-terms/" rel="noopener">
+    Condiciones de Servicio de Google Play</a>.
   </p>
 
   <h2>7. Transferencias internacionales</h2>
   <p>
     MusicSA no transfiere datos a otros países porque no opera servidores. Si conectas Google
-    Drive, Google procesa los datos conforme a sus propias políticas y garantías.
+    Drive o compras mediante Google Play, Google procesa los datos conforme a sus propias
+    políticas y garantías.
   </p>
 
   <h2>8. Seguridad</h2>
   <p>
     La app limita el acceso a los archivos a lo estrictamente necesario, no registra tokens ni
-    nombres de archivos en registros de depuración y no incluye secretos en el código. Ningún
-    sistema es infalible: si detectas un problema de seguridad, escríbenos.
+    nombres de archivos en registros de depuración, no incluye secretos en el código y guarda el
+    token de Google cifrado con Android Keystore. Ningún sistema es infalible: si detectas un
+    problema de seguridad, escríbenos.
   </p>
 
   <h2>9. Tus derechos</h2>
   <p>
     Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y
     portabilidad escribiendo a
-    <a href="mailto:relyhuamaniquispe415@gmail.com">relyhuamaniquispe415@gmail.com</a>. También puedes:
+    <a href="mailto:relyhuamaniquispe415@gmail.com">relyhuamaniquispe415@gmail.com</a>. También
+    puedes:
   </p>
   <ul>
     <li>Borrar los datos locales desde los ajustes del sistema (Almacenamiento → MusicSA →
         Borrar datos) o desinstalando la app.</li>
     <li>Revocar el acceso a Google Drive desde
         <a href="https://myaccount.google.com/permissions" rel="noopener">tu cuenta de Google</a>.</li>
+    <li>Gestionar compras y reembolsos desde
+        <a href="https://play.google.com/store/account" rel="noopener">tu cuenta de Google Play</a>.</li>
     <li>Reclamar ante la autoridad de protección de datos de tu país (en Perú, la Autoridad
         Nacional de Protección de Datos Personales; en la Unión Europea, tu autoridad nacional).</li>
   </ul>
 
   <h2>10. Menores de edad</h2>
   <p>
-    MusicSA no está dirigida a menores de 13 años y no recoge conscientemente datos de menores. Si
-    eres padre o tutor y crees que un menor nos ha facilitado datos, contáctanos.
+    MusicSA no está dirigida a menores de 13 años y no recoge conscientemente datos de menores.
+    Si eres padre o tutor y crees que un menor nos ha facilitado datos, contáctanos.
   </p>
 
   <h2>11. Uso limitado de los datos de las APIs de Google</h2>
   <p>
-    El uso y la transferencia por parte de MusicSA de la información recibida de las APIs de Google
-    a cualquier otra aplicación cumplirá con la
+    El uso y la transferencia por parte de MusicSA de la información recibida de las APIs de
+    Google cumplirá con la
     <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">
-    Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos los requisitos de
-    Uso Limitado. En particular, los datos de Google Drive se usan únicamente para la función
-    visible de permitirte elegir y reproducir tus propios archivos; no se usan para publicidad, no
-    se venden y no se leen por personas.
+    Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos los requisitos
+    de Uso Limitado. En particular, los datos de Google Drive se usan únicamente para la función
+    visible de permitirte elegir y reproducir tus propios archivos; no se usan para publicidad,
+    no se venden y no se leen por personas.
   </p>
 
   <h2>12. Cambios en esta política</h2>
   <p>
     Si cambiamos esta política, actualizaremos la versión y la fecha. Si el cambio es relevante,
-    volveremos a pedirte que lo aceptes dentro de la app antes de seguir usándola.
+    volveremos a pedirte que lo aceptes dentro de la app antes de seguir usándola. La versión
+    vigente estará publicada en esta misma dirección.
   </p>
 
   <h2>13. Contacto</h2>
@@ -190,9 +215,9 @@
 
   <hr>
   <p class="meta">
-    Este documento es una plantilla adaptada a MusicSA y no constituye asesoramiento jurídico.
-    Antes de publicar en Google Play, revisa que los datos del responsable y del correo de contacto
-    sean correctos para tu caso.
+    Esta política no limita los derechos que la legislación de protección de datos o de
+    consumidores te reconozca. Si tienes dudas sobre cómo se tratan tus datos, escríbenos antes de
+    reclamar ante una autoridad.
   </p>
   <footer>© 2026 MusicSA · <a href="terminos.html">Términos de Uso</a></footer>
 </main>

@@ -38,12 +38,13 @@
     </div>
   </div>
 
-  <p class="meta">Versión 2.0 · Vigente desde el 5 de diciembre de 2026</p>
+  <p class="meta">Versión 2.1 · Vigente desde el 14 de diciembre de 2026</p>
 
   <div class="box">
     <strong>Resumen:</strong> MusicSA es un reproductor de música que funciona en tu teléfono.
-    No tenemos servidores propios, no creamos cuentas, no mostramos anuncios, no usamos
-    rastreadores y no vendemos ni compartimos tus datos. Solo accede a Google Drive si tú lo
+    No creamos cuentas, no mostramos anuncios, no usamos rastreadores y no vendemos tus datos.
+    Para verificar compras y la prueba gratuita usamos un servicio propio mínimo alojado en
+    Google Cloud; tu música no se envía a ese servicio. Solo accede a Google Drive si tú lo
     autorizas y únicamente a los archivos que seleccionas. Las compras se gestionan con Google
     Play y no recibimos los datos de tu medio de pago.
   </div>
@@ -53,7 +54,7 @@
     El responsable de la aplicación es <strong>MusicSA</strong>, nombre comercial de un
     desarrollador independiente con domicilio en Lima, Perú. Para cualquier consulta sobre
     privacidad o ejercicio de derechos escribe a
-    <a href="mailto:relyhuamaniquispe415@gmail.com">relyhuamaniquispe415@gmail.com</a>.
+    <a href="mailto:support.musicsa@gmail.com">support.musicsa@gmail.com</a>.
   </p>
 
   <h2>2. Ámbito y aceptación</h2>
@@ -85,7 +86,9 @@
     <li>El audio se reproduce en streaming desde Google Drive y, si lo pides, se descarga a un
         almacenamiento privado de la app para escucharlo sin conexión.</li>
     <li>El token de acceso de Google se guarda cifrado en el dispositivo mediante Android
-        Keystore y no se envía a servidores de MusicSA (que no existen).</li>
+        Keystore y no se envía al servicio de verificación para reproducir música. Si activas la
+        prueba por cuenta, se envía temporalmente a ese servicio para confirmar tu correo
+        (ver 3.7).</li>
     <li>Puedes desconectar la cuenta desde Ajustes y revocar el acceso desde tu cuenta de Google
         en cualquier momento.</li>
   </ul>
@@ -96,7 +99,8 @@
     Play</strong>. MusicSA no recibe ni almacena los datos de tu tarjeta o medio de pago; Google
     Play procesa el cobro, los impuestos y los reembolsos conforme a sus propias políticas. La
     app guarda en el dispositivo un indicador de compra realizado y la fecha de inicio de la
-    prueba gratuita de 7 días para poder desbloquear las funciones sin conexión.
+    prueba gratuita de 7 días para poder desbloquear las funciones sin conexión. Para verificar
+    la compra y evitar fraudes, la app usa el servicio descrito en el apartado 3.7.
   </p>
 
   <h3>3.4. Permisos del sistema</h3>
@@ -112,9 +116,37 @@
   <h3>3.5. Diagnóstico y analítica</h3>
   <p>
     La versión actual no envía datos de uso ni de fallos a servidores propios ni de terceros, y no
-    incluye publicidad ni rastreadores. Si en el futuro se añade un servicio de diagnóstico, se
-    informará en esta política y se pedirá el consentimiento cuando sea necesario.
+    incluye publicidad ni rastreadores. La verificación de compras y de la prueba se describe en
+    el apartado 3.7. Si en el futuro se añade un servicio de diagnóstico, se informará en esta
+    política y se pedirá el consentimiento cuando sea necesario.
   </p>
+
+  <h3>3.6. NAS local (función futura)</h3>
+  <p>
+    MusicSA trabaja en una función para conectar un NAS del usuario (WebDAV/SMB). Cuando esté
+    disponible, las credenciales se guardarán cifradas con Android Keystore y el acceso se hará
+    directamente a la red local o a la VPN del usuario. MusicSA no enviará archivos ni
+    credenciales a servidores propios. Esta función todavía no está activa.
+  </p>
+
+  <h3>3.7. Verificación de compras y prueba por cuenta</h3>
+  <p>
+    Para comprobar que una compra es válida, emitir el desbloqueo de MusicSA Pro y evitar que la
+    prueba gratuita se reinicie, MusicSA utiliza un servicio propio alojado en Google Cloud
+    (Cloud Run y Firestore, región us-central1, Estados Unidos). Ese servicio:
+  </p>
+  <ul>
+    <li><strong>Compra Pro</strong>: recibe el token de compra de Google Play, el identificador
+        de producto y un identificador aleatorio de instalación. El token se guarda como hash
+        SHA-256; no se almacena en claro.</li>
+    <li><strong>Prueba por cuenta</strong>: si conectas Google Drive, recibe tu correo de Google
+        y un token de acceso temporal para verificar que el correo te pertenece. El correo se
+        guarda como hash SHA-256; el token de acceso no se guarda.</li>
+    <li>El servicio <strong>no recibe tu música</strong>, tus archivos de Drive, tus contactos ni
+        los datos de tu medio de pago.</li>
+    <li>La finalidad es la ejecución del contrato de compra y la prevención de fraudes; para la
+        prueba por cuenta, tu consentimiento al conectar Google Drive.</li>
+  </ul>
 
   <h2>4. Para qué usamos los datos y con qué base legal</h2>
   <ul>
@@ -123,6 +155,8 @@
     <li><strong>Conectar Google Drive</strong>: tu consentimiento expreso al autorizar el acceso.</li>
     <li><strong>Gestionar la compra</strong>: ejecución del contrato de compra y obligaciones
         legales de facturación, a través de Google Play.</li>
+    <li><strong>Verificar compras y prueba</strong>: ejecución del contrato e interés legítimo en
+        prevenir fraudes y abusos de la prueba gratuita.</li>
     <li><strong>No elaboramos perfiles</strong> ni usamos tus datos con fines publicitarios.</li>
   </ul>
 
@@ -130,7 +164,15 @@
   <p>
     Los datos se guardan en tu dispositivo: preferencias, favoritos, playlists, indicador de
     compra, fecha de prueba y caché de audio de Drive. Se conservan hasta que borras la caché,
-    eliminas los datos de la app o la desinstalas. No hay copia en servidores nuestros.
+    eliminas los datos de la app o la desinstalas.
+  </p>
+  <p>
+    En el servicio de verificación se conservan el identificador de instalación, el hash del
+    token de compra, el identificador de pedido, el producto, la fecha de compra, el estado de la
+    compra y el hash del correo de prueba. Se guardan mientras la compra o la prueba estén activas
+    y, después, solo durante el tiempo necesario para obligaciones legales, contables o de
+    prevención de fraude, con un máximo de 5 años. Puedes solicitar su eliminación en
+    <a href="eliminacion-datos.html">esta página</a>.
   </p>
 
   <h2>6. Con quién se comparten</h2>
@@ -142,6 +184,8 @@
     <li>Google Play Services y Google Drive API (conexión con tu cuenta y acceso a los archivos
         que elijas).</li>
     <li>Google Play (distribución y compras integradas).</li>
+    <li>Google Cloud (alojamiento del servicio de verificación de compras y prueba descrito en el
+        apartado 3.7).</li>
   </ul>
   <p>
     El tratamiento que Google hace de tus datos se rige por la
@@ -152,9 +196,11 @@
 
   <h2>7. Transferencias internacionales</h2>
   <p>
-    MusicSA no transfiere datos a otros países porque no opera servidores. Si conectas Google
-    Drive o compras mediante Google Play, Google procesa los datos conforme a sus propias
-    políticas y garantías.
+    El servicio de verificación está alojado en Google Cloud en Estados Unidos, por lo que los
+    datos de compra y prueba pueden transferirse y procesarse allí con las garantías contractuales
+    de Google. La música local y los archivos de Google Drive no se envían a ese servicio. Si
+    conectas Google Drive o compras mediante Google Play, Google procesa los datos conforme a sus
+    propias políticas y garantías.
   </p>
 
   <h2>8. Seguridad</h2>
@@ -169,12 +215,15 @@
   <p>
     Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y
     portabilidad escribiendo a
-    <a href="mailto:relyhuamaniquispe415@gmail.com">relyhuamaniquispe415@gmail.com</a>. También
+    <a href="mailto:support.musicsa@gmail.com">support.musicsa@gmail.com</a>. También
     puedes:
   </p>
   <ul>
     <li>Borrar los datos locales desde los ajustes del sistema (Almacenamiento → MusicSA →
         Borrar datos) o desinstalando la app.</li>
+    <li>Solicitar la eliminación de los datos de verificación de compras y prueba en
+        <a href="eliminacion-datos.html">esta página</a> o escribiendo a
+        <a href="mailto:support.musicsa@gmail.com">support.musicsa@gmail.com</a>.</li>
     <li>Revocar el acceso a Google Drive desde
         <a href="https://myaccount.google.com/permissions" rel="noopener">tu cuenta de Google</a>.</li>
     <li>Gestionar compras y reembolsos desde
@@ -210,7 +259,7 @@
   <h2>13. Contacto</h2>
   <p>
     Correo de soporte y privacidad:
-    <a href="mailto:relyhuamaniquispe415@gmail.com">relyhuamaniquispe415@gmail.com</a>.
+    <a href="mailto:support.musicsa@gmail.com">support.musicsa@gmail.com</a>.
   </p>
 
   <hr>
@@ -219,7 +268,7 @@
     consumidores te reconozca. Si tienes dudas sobre cómo se tratan tus datos, escríbenos antes de
     reclamar ante una autoridad.
   </p>
-  <footer>© 2026 MusicSA · <a href="terminos.html">Términos de Uso</a></footer>
+  <footer>© 2026 MusicSA · <a href="terminos.html">Términos de Uso</a> · <a href="eliminacion-datos.html">Eliminación de datos</a></footer>
 </main>
 </body>
 </html>
